@@ -159,7 +159,7 @@ Default admin login: **`admin`** / **`admin123`** (change after first login).
 
 ## 🎬 Demo Video
 
-Demo video coming soon.
+👉 **[Watch Demo Video](https://drive.google.com/file/d/1Ho4ta2tdQskK5Sn7qkNM_CAqW7P-wnGd/view?usp=sharing)**
 
 ---
 
@@ -167,6 +167,7 @@ Demo video coming soon.
 
 | Resource | Link |
 |---|---|
+| 🎬 Demo Video | [Watch](https://drive.google.com/file/d/1Ho4ta2tdQskK5Sn7qkNM_CAqW7P-wnGd/view?usp=sharing) |
 | 💻 Local (XAMPP) | `http://localhost/inbound_counting/` |
 | 📦 GitHub Repository | [dljk0927prog/inbound_counting](https://github.com/dljk0927prog/inbound_counting) |
 
