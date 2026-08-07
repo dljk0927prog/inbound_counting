@@ -1,0 +1,458 @@
+/**
+ * 手机版专属样式（≤768px）
+ * 在 includes/header.php 中通过 media 条件加载，桌面端不下载。
+ */
+
+/* ---------- 安全区与基础间距 ---------- */
+.container-fluid {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.main-content {
+    padding-top: 1rem;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.site-footer .container-fluid {
+    padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+}
+
+.page-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.85rem;
+}
+
+.card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+}
+
+.card h2 {
+    font-size: 1.05rem;
+}
+
+/* ---------- 顶栏：品牌 + 控件 / 导航分行 ---------- */
+.header-inner {
+    gap: 0.5rem;
+    min-height: auto;
+    padding: 0.5rem 0;
+    align-items: center;
+}
+
+.brand {
+    font-size: 1rem;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav {
+    order: 3;
+    width: 100%;
+    flex: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.75rem;
+    padding: 0.15rem 0 0.35rem;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+
+.nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav a {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.15rem;
+    flex-shrink: 0;
+}
+
+.header-controls {
+    margin-left: auto;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+}
+
+.header-controls .btn-sm {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.5rem;
+}
+
+.user-name {
+    display: none;
+}
+
+.control-select {
+    max-width: 5.5rem;
+    font-size: 0.8rem;
+}
+
+/* ---------- 表单与按钮（触控友好） ---------- */
+.form-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.scan-manual input {
+    font-size: 16px; /* 避免 iOS 输入时自动放大页面 */
+}
+
+.btn {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+}
+
+.btn-sm {
+    min-height: 40px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+}
+
+.toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+}
+
+.toolbar .form-group {
+    min-width: 0;
+    width: 100%;
+}
+
+.toolbar .btn,
+.toolbar a.btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.auth-wrap {
+    margin: 1rem auto;
+    max-width: 100%;
+}
+
+.auth-links {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+
+/* ---------- 区块标题与待点货按钮 ---------- */
+.section-head {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.section-head .btn {
+    width: 100%;
+}
+
+.card > .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.card > .actions .btn {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.35;
+}
+
+/* ---------- 表格：横向滑动 + 操作列竖排 ---------- */
+.table-wrap {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+    border-radius: 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    font-size: 0.8rem;
+    min-width: 640px;
+}
+
+th,
+td {
+    padding: 0.5rem 0.45rem;
+}
+
+td.actions {
+    min-width: 5.5rem;
+}
+
+.actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+}
+
+.actions .btn {
+    width: 100%;
+    text-align: center;
+}
+
+.time-cell {
+    min-width: 6.5rem;
+}
+
+.row-timer {
+    font-size: 1rem;
+}
+
+.legend {
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* ---------- 扫描点货区 ---------- */
+.card-scan .scan-toolbar {
+    flex-direction: column;
+}
+
+.card-scan .scan-toolbar .btn {
+    width: 100%;
+}
+
+.barcode-reader,
+.barcode-reader.scan-active {
+    max-width: 100%;
+    width: 100%;
+}
+
+.scan-manual {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.scan-manual .scan-manual-ac {
+    min-width: 0;
+    width: 100%;
+}
+
+.scan-manual #btn-manual-lookup {
+    width: 100%;
+}
+
+.autocomplete-list {
+    max-height: min(50vh, 280px);
+}
+
+/* ---------- 弹窗：底部抽屉式 ---------- */
+.modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+}
+
+.modal-backdrop.open {
+    padding: 0;
+}
+
+.modal {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    max-height: min(88dvh, 92vh);
+    padding: 1.25rem 1rem;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.modal-actions {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+}
+
+.modal-actions .btn {
+    width: 100%;
+    min-height: 48px;
+}
+
+.modal.modal-barcode {
+    max-width: 100%;
+    max-height: none;
+    overflow: visible;
+}
+
+.barcode-modal-svg {
+    max-height: 90px;
+}
+
+/* ---------- 照片上传与预览 ---------- */
+.form-group label.photo-upload-zone {
+    width: 100px;
+    height: 100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.photo-lightbox {
+    padding: 0.75rem;
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.photo-lightbox-close {
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.photo-lightbox-stage {
+    max-width: 100%;
+    max-height: 80dvh;
+}
+
+.user-list-head {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.user-search-form {
+    max-width: none;
+    width: 100%;
+}
+
+.collapsible-section-head .collapsible-toggle {
+    min-height: 44px;
+    padding: 0.35rem 0;
+}
+
+.record-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.inbound-record-card .inbound-card-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.inbound-record-card .inbound-card-actions > .btn,
+.inbound-record-card .inbound-card-actions .inline-delete-form {
+    width: calc(50% - 0.25rem);
+    max-width: calc(50% - 0.25rem);
+}
+
+.inbound-record-card .inbound-card-actions .inline-delete-form .btn {
+    width: 100%;
+}
+
+.user-count-card .inbound-card-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.user-count-card .inbound-card-actions > .btn,
+.user-count-card .inbound-card-actions .inline-delete-form {
+    width: calc(50% - 0.25rem);
+    max-width: calc(50% - 0.25rem);
+}
+
+.list-pagination {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.list-pagination-links {
+    width: 100%;
+}
+
+.list-pagination-links .btn {
+    flex: 1;
+    text-align: center;
+}
+
+.input-numeric-only {
+    font-size: 16px;
+}
+
+.barcode-inline {
+    max-width: 100%;
+}
+
+.barcode-inline-svg {
+    max-width: 120px;
+}
+
+.barcode-cell {
+    min-width: 120px;
+}
+
+.count-timer-display {
+    font-size: 1.65rem;
+}
+
+.count-timer-actions {
+    flex-direction: column;
+}
+
+.count-timer-actions .btn {
+    width: 100%;
+}
+
+.verify-code-display {
+    font-size: 1.65rem;
+    letter-spacing: 0.2em;
+}
+
+/* ---------- 全屏布局（手机） ---------- */
+html.layout-fullscreen .container-fluid {
+    padding-left: max(0.65rem, env(safe-area-inset-left));
+    padding-right: max(0.65rem, env(safe-area-inset-right));
+}
+
+/* ---------- 超小屏（≤480px） ---------- */
+@media (max-width: 480px) {
+    .brand {
+        font-size: 0.95rem;
+    }
+
+    .header-controls .btn-sm {
+        min-width: 2.35rem;
+        min-height: 2.35rem;
+        font-size: 0.8rem;
+    }
+
+    #lang-select {
+        max-width: 4.8rem;
+    }
+
+    table {
+        font-size: 0.75rem;
+        min-width: 580px;
+    }
+
+    .card {
+        padding: 0.85rem;
+    }
+
+    .page-title {
+        font-size: 1.1rem;
+    }
+
+    .badge-counting {
+        font-size: 0.65rem;
+    }
+}
+
+/* ---------- 横屏手机：略收紧表格最小宽度 ---------- */
+@media (max-width: 768px) and (orientation: landscape) {
+    .modal {
+        max-height: 92dvh;
+    }
+
+    table {
+        min-width: 520px;
+    }
+}
